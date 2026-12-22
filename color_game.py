@@ -37,16 +37,19 @@ def check_code(guess, real_color):
     correct_pos = 0
     incorrect_pos = 0
 
+    # Count occurrences of each secret color
     for color in real_color:
         if color not in color_counts:
             color_counts[color] = 0
         color_counts[color] += 1
 
-    for guess_color, real_color in zip(guess, real_color):
-        if guess_color == real_color:
+    # Find correct positions
+    for guess_color, secret_color in zip(guess, real_color):
+        if guess_color == secret_color:
             correct_pos += 1
             color_counts[guess_color] -= 1
 
+    # Find incorrect positions
     for guess_color, real_color in zip(guess, real_color):
         if guess_color in color_counts and color_counts[guess_color] > 0:
             incorrect_pos += 1
@@ -76,3 +79,4 @@ def game():
 
 if __name__ == "__main__":
     game()
+
